@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <title>Little Word Garden</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="words.js" defer></script>
+  <script src="extra-games.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Little Word Garden home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>little word <strong>garden</strong></span>
+      </a>
+      <span class="top-note"><span aria-hidden="true">✦</span> A little time to grow</span>
+    </header>
+
+    <main id="home">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> A CALM PLACE TO PLAY & LEARN</p>
+          <h1>Small words.<br><em>Big discoveries.</em></h1>
+          <p class="intro-copy">Take a breath, pick a game, and let your word skills grow at your own pace.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <span class="art-sun">✳</span><span class="art-sparkle">✧</span>
+          <span class="art-pot">♧</span><span class="art-dot">✿</span>
+        </div>
+      </section>
+
+      <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
+
+      <section class="activity-section" aria-labelledby="activity-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR LITTLE ADVENTURE</p><h2 id="activity-title">Choose your activity</h2></div>
+          <p>Four lovely ways to play <span aria-hidden="true">↗</span></p>
+        </div>
+        <div class="activity-grid" role="group" aria-label="Choose an activity">
+          <button class="activity-card" id="mode-connect" type="button" aria-pressed="true">
+            <span class="activity-icon connect-icon" aria-hidden="true">Aa</span>
+            <span class="activity-text"><strong>Connect letters</strong><small>Put letters together to make a word</small></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="activity-card" id="mode-missing" type="button" aria-pressed="false">
+            <span class="activity-icon missing-icon" aria-hidden="true">a<span>_</span>c</span>
+            <span class="activity-text"><strong>Missing letters</strong><small>Find the letters hiding in a word</small></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="activity-card" id="mode-search" type="button" aria-pressed="false">
+            <span class="activity-icon search-icon" aria-hidden="true">⌕</span>
+            <span class="activity-text"><strong>Word search</strong><small>Find hidden words in a letter garden</small></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="activity-card" id="mode-ladder" type="button" aria-pressed="false">
+            <span class="activity-icon ladder-icon" aria-hidden="true">↟</span>
+            <span class="activity-text"><strong>Word ladder</strong><small>Change one letter to reach a new word</small></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="game-panel" aria-labelledby="game-title">
+          <div class="game-top">
+            <div><p class="eyebrow">LET'S PLAY</p><h2 id="game-title">Connect letters</h2></div>
+            <div id="level-label" class="level-pill"></div>
+          </div>
+          <div class="progress-label"><span id="word-label"></span><span id="progress-text"></span></div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+
+          <div id="puzzle">
+            <div id="clue-box" class="clue-box">
+              <span class="clue-icon" aria-hidden="true">✧</span>
+              <div><span class="clue-label">YOUR CLUE</span><p id="clue"></p></div>
+            </div>
+            <div id="targets" class="targets" aria-label="Words to find" hidden></div>
+            <p id="bonus" class="bonus" hidden></p>
+            <p id="instruction" class="instruction"></p>
+            <div id="answer" class="answer" role="group" aria-label="Your answer"></div>
+            <div id="letters" class="letters" aria-label="Available letters"></div>
+            <p class="keyboard-note">Tap letters, or type on your keyboard. Backspace removes a letter.</p>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+            <div class="game-actions">
+              <button id="hint" class="button button-hint" type="button"><span aria-hidden="true">✧</span> Get a hint</button>
+              <button id="undo" class="button button-quiet" type="button">Undo</button>
+              <button id="restart" class="button button-quiet" type="button" hidden>Restart level</button>
+              <button id="check" class="button button-primary" type="button">Check word <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div id="search-game" hidden>
+            <p class="instruction">Find each word across or down. Tap its first and last letters, in either direction.</p>
+            <div id="search-words" class="search-words" aria-label="Words to find"></div>
+            <div id="search-grid" class="search-grid" role="group" aria-label="Word search letter grid"></div>
+            <p class="keyboard-note">Use Tab to reach the grid, arrow keys to move, and Enter or Space to select.</p>
+            <p id="search-message" class="message" role="status" aria-live="polite"></p>
+            <div class="game-actions">
+              <button id="search-hint" class="button button-hint" type="button">✧ Get a hint</button>
+              <button id="search-restart" class="button button-quiet" type="button">Restart level</button>
+            </div>
+          </div>
+          <div id="ladder-game" hidden>
+            <p class="instruction">Change exactly one letter at a time. Every step must be a word in our word bank.</p>
+            <div class="ladder-goal"><div><span>CURRENT WORD</span><strong id="ladder-current"></strong></div><span aria-hidden="true">→</span><div><span>GOAL WORD</span><strong id="ladder-goal"></strong></div></div>
+            <p id="ladder-path" class="ladder-path"></p>
+            <form id="ladder-form" class="ladder-form">
+              <label for="ladder-input">Your next 3-letter word</label>
+              <div><input id="ladder-input" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="button button-primary" type="submit">Try word →</button></div>
+            </form>
+            <p id="ladder-hint-text" class="ladder-hint-text" hidden></p>
+            <p id="ladder-message" class="message" role="status" aria-live="polite"></p>
+            <div class="game-actions">
+              <button id="ladder-hint" class="button button-hint" type="button">✧ Get a hint</button>
+              <button id="ladder-restart" class="button button-quiet" type="button">Restart level</button>
+            </div>
+          </div>
+          <div id="celebration" class="celebration" hidden>
+            <div class="celebration-icon" aria-hidden="true">✿</div>
+            <p class="eyebrow">LOOK HOW FAR YOU'VE COME</p>
+            <h3 id="celebration-title"></h3>
+            <p id="celebration-copy"></p>
+            <button id="restart-complete" class="button button-quiet" type="button" hidden>Restart level</button>
+            <button id="continue" class="button button-primary" type="button"></button>
+          </div>
+        </section>
+
+        <aside class="progress-panel" aria-labelledby="progress-title">
+          <div class="progress-panel-heading"><span class="progress-icon" aria-hidden="true">✿</span><span class="tiny-tag">YOUR JOURNEY</span></div>
+          <h2 id="progress-title">Growing every day.</h2>
+          <p>Every little try helps your word garden grow.</p>
+          <div class="stats">
+            <div><span class="stat-icon" aria-hidden="true">✦</span><span><strong id="stat-levels">0</strong><small>levels completed</small></span></div>
+            <div><span class="stat-icon" aria-hidden="true">❀</span><span><strong id="stat-words">0</strong><small>words learned</small></span></div>
+            <div><span class="stat-icon" aria-hidden="true">✓</span><span><strong id="stat-correct">0</strong><small>correct attempts</small></span></div>
+            <div><span class="stat-icon" aria-hidden="true">✧</span><span><strong id="stat-hints">0</strong><small>hints used</small></span></div>
+          </div>
+          <p class="progress-foot">No rush, no pressure.<br><strong>You're doing wonderfully.</strong></p>
+        </aside>
+      </div>
+      <p class="save-note"><span aria-hidden="true">♡</span> Your progress is saved on this browser and device.</p>
+    </main>
+    <footer><span>Made for curious little minds <span aria-hidden="true">✿</span></span><span>PLAY A LITTLE. LEARN A LOT.</span></footer>
+  </div>
+</body>
+</html>
